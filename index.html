@@ -314,6 +314,8 @@ class Component extends DCLogic {
       body.append('fields[email]',email);
       body.append('fields[name]',nome);
       if(cargo) body.append('fields[cargo]',cargo);
+      var origem=(new URLSearchParams(location.search).get('origem')||'direto').trim().toLowerCase().slice(0,40);
+      body.append('fields[origem]',origem);
       body.append('ml-submit','1');
       body.append('anticsrf','true');
       try{
